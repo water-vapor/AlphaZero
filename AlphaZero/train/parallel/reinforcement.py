@@ -28,7 +28,8 @@ import argparse
 import multiprocessing as mp
 import os
 import time
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 import yaml
 import AlphaZero.evaluator.nn_eval_parallel as nn_eval
 import AlphaZero.train.parallel.datapool as datapool
@@ -45,20 +46,20 @@ if __name__ == '__main__':
 
     # Load config from yaml file
     with open('AlphaZero/config/game.yaml') as f:
-        game_selection = yaml.load(f)['game']
+        game_selection = yaml.safe_load(f)['game']
     config_path = os.path.join('AlphaZero', 'config', game_selection + '.yaml')
     if not os.path.exists(config_path):
         raise NotImplementedError("{} game config file does not exist.".format(game_selection))
     else:
         with open(config_path) as c:
-            game_config = yaml.load(c)
+            game_config = yaml.safe_load(c)
         # Load game meta information
         # game_name = config['name']
         # game_env = importlib.import_module(config['env_path'])
         # game_converter = importlib.import_module(config['game_converter_path'])
         # state_converter = importlib.import_module(config['state_converter_path'])
     with open('AlphaZero/config/rl_sys_config.yaml') as f:
-        ext_config = yaml.load(f)
+        ext_config = yaml.safe_load(f)
 
     cluster = tf.train.ClusterSpec(ext_config['cluster'])
 

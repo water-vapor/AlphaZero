@@ -7,16 +7,17 @@ import time
 import os
 import multiprocessing as mp
 import threading as thrd
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 
 # import AlphaZero.game.go.gameplay as gameplay
 from AlphaZero.train.parallel.util import *
 import AlphaZero.evaluator.nn_eval_parallel as nn_eval
 
 with open(os.path.join(os.path.dirname(__file__), '..', '..', 'config', 'game.yaml')) as f:
-    game_selection = yaml.load(f)['game']
+    game_selection = yaml.safe_load(f)['game']
 with open(os.path.join(os.path.dirname(__file__), '..', '..', 'config', game_selection + '.yaml')) as c:
-    game_config = yaml.load(c)
+    game_config = yaml.safe_load(c)
 _gameplay = importlib.import_module(game_config['gameplay_path'])
 
 
@@ -174,15 +175,15 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     with open('AlphaZero/config/game.yaml') as f:
-        game_selection = yaml.load(f)['game']
+        game_selection = yaml.safe_load(f)['game']
     config_path = os.path.join('AlphaZero', 'config', game_selection + '.yaml')
     if not os.path.exists(config_path):
         raise NotImplementedError("{} game config file does not exist.".format(game_selection))
     else:
         with open(config_path) as c:
-            game_config = yaml.load(c)
+            game_config = yaml.safe_load(c)
     with open('AlphaZero/config/rl_sys_config.yaml') as f:
-        ext_config = yaml.load(f)
+        ext_config = yaml.safe_load(f)
 
     cluster = tf.train.ClusterSpec({'best': ['localhost:4335']})
     ext_config['selfplay']['remote'] = True

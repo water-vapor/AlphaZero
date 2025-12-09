@@ -6,7 +6,8 @@ import AlphaZero.processing.state_converter as _preproc
 import AlphaZero.search.mcts as MCTS
 import numpy as np
 import argparse
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 
 
 parser = argparse.ArgumentParser(description='GTP player of AlphaZero.')
@@ -16,9 +17,9 @@ parser.add_argument('-n', type=int, help='Max playout.', default=None)
 args = parser.parse_args()
 
 with open(os.path.join(os.path.dirname(__file__), 'config', 'go.yaml')) as c:
-    game_config = yaml.load(c)
+    game_config = yaml.safe_load(c)
 with open(os.path.join(os.path.dirname(__file__), 'config', 'gtp.yaml')) as f:
-    ext_config = yaml.load(f)
+    ext_config = yaml.safe_load(f)
 _state_tensor_converter = _preproc.StateTensorConverter(game_config)
 _tensor_action_converter = _preproc.TensorActionConverter(game_config)
 

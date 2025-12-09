@@ -14,7 +14,7 @@ from AlphaZero.util import sgf_iter_states
 
 config_path = os.path.join(os.path.dirname(__file__), '..', '..', 'config', 'go.yaml')
 with open(config_path) as c:
-    config = yaml.load(c)
+    config = yaml.safe_load(c)
 
 
 class SizeMismatchError(Exception):
@@ -142,7 +142,7 @@ class GameConverter:
 
             # Store comma-separated list of feature planes in the scalar field 'features'. The
             # string can be retrieved using h5py's scalar indexing: h5f['features'][()]
-            h5f['features'] = np.string_(','.join(self.feature_processor.feature_list))
+            h5f['features'] = np.bytes_(','.join(self.feature_processor.feature_list))
 
             if verbose:
                 print("created HDF5 dataset in {}".format(tmp_file))
@@ -274,7 +274,7 @@ class GameConverter:
 
             # Store comma-separated list of feature planes in the scalar field 'features'. The
             # string can be retrieved using h5py's scalar indexing: h5f['features'][()]
-            h5f['features'] = np.string_(','.join(self.feature_processor.feature_list))
+            h5f['features'] = np.bytes_(','.join(self.feature_processor.feature_list))
 
             if verbose:
                 print("created HDF5 dataset in {}".format(tmp_file))

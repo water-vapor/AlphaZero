@@ -1,5 +1,6 @@
 import os
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 import yaml
 import numpy as np
 from AlphaZero.network.model import Model
@@ -27,7 +28,7 @@ class Network(object):
     def __init__(self, game_config, num_gpu=1, train_config=config, load_pretrained=False, data_format="NHWC",
                  cluster=tf.train.ClusterSpec({'main': ['localhost:3333']}), job='main'):
         with open(train_config, "r") as fh:
-            self._train_config = yaml.load(fh)
+            self._train_config = yaml.safe_load(fh)
         self._num_gpu = num_gpu
         self._game_config = game_config
         self._data_format = data_format

@@ -1,4 +1,5 @@
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 from AlphaZero.network.util import batch_norm, linear
 
 
@@ -92,10 +93,7 @@ class Model(object):
         v_loss = tf.reduce_mean(tf.squared_difference(self.R_v, self.v) / 4.)
         p_loss = tf.reduce_mean(tf.nn.softmax_cross_entropy_with_logits(
             logits=self.logits, labels=self.p))
-        regularizer = tf.contrib.layers.l2_regularizer(
-            scale=float(config["l2"]))
-        r_loss = tf.contrib.layers.apply_regularization(
-            regularizer, tf.trainable_variables())
+        r_loss = tf.add_n([tf.nn.l2_loss(v) for v in tf.trainable_variables()]) * float(config["l2"])
         self.loss = p_loss + v_loss * config["MSE_scaling"] + r_loss
 
     def get_loss(self):

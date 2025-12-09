@@ -6,7 +6,8 @@ from queue import Empty as EmptyExc
 
 import numpy as np
 import yaml
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 
 # import AlphaZero.processing.go.state_converter as preproc
 import AlphaZero.network.main as network
@@ -14,9 +15,9 @@ import AlphaZero.network.main as network
 from AlphaZero.train.parallel.util import *
 
 with open(os.path.join(os.path.dirname(__file__), '..', 'config', 'game.yaml')) as f:
-    game_selection = yaml.load(f)['game']
+    game_selection = yaml.safe_load(f)['game']
 with open(os.path.join(os.path.dirname(__file__), '..', 'config', game_selection + '.yaml')) as c:
-    game_config = yaml.load(c)
+    game_config = yaml.safe_load(c)
 _preproc = importlib.import_module(game_config['state_converter_path'])
 _state_tensor_converter = _preproc.StateTensorConverter(game_config)
 _tensor_action_converter = _preproc.TensorActionConverter(game_config)

@@ -6,7 +6,7 @@ from AlphaZero.env.go import GameState
 from AlphaZero.search.mcts import MCTreeNode, MCTSearch
 
 with open('tests/go_test.yaml') as f:
-    config = yaml.load(f)
+    config = yaml.safe_load(f)
 
 
 class TestTreeNode(unittest.TestCase):
@@ -100,7 +100,7 @@ class TestMCTS(unittest.TestCase):
 
 
 # A distribution over positions that is smallest at (0,0) and largest at (18,18)
-dummy_distribution = np.arange(361, dtype=np.float)
+dummy_distribution = np.arange(361, dtype=float)
 dummy_distribution = dummy_distribution / dummy_distribution.sum()
 
 

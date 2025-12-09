@@ -5,7 +5,7 @@ from AlphaZero.env.go import GameState
 from AlphaZero.processing.state_converter import StateTensorConverter
 
 with open('AlphaZero/config/go.yaml') as f:
-    config = yaml.load(f)
+    config = yaml.safe_load(f)
 
 
 def empty_board():

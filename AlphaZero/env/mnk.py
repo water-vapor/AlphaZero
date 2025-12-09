@@ -10,7 +10,7 @@ PASS_MOVE = None
 EMPTY = 0
 
 with open(os.path.join(os.path.dirname(__file__), '..', 'config', 'mnk.yaml')) as f:
-    game_config = yaml.load(f)
+    game_config = yaml.safe_load(f)
 
 
 class GameState(object):

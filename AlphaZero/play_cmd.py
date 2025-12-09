@@ -7,17 +7,18 @@ from AlphaZero.player.cmd_player import Player as UserPlayer
 from AlphaZero.player.nn_player import Player as NNPlayer
 from AlphaZero.evaluator.nn_eval_parallel import NNEvaluator
 from AlphaZero.evaluator.dummy_eval import DummyEvaluator
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 
 with open(os.path.join(os.path.dirname(__file__), 'config', 'play_cmd.yaml')) as f:
-    config = yaml.load(f)
+    config = yaml.safe_load(f)
 with open(os.path.join(os.path.dirname(__file__), 'config', 'game.yaml')) as f:
-    game_selection = yaml.load(f)
+    game_selection = yaml.safe_load(f)
 config_path = os.path.join('AlphaZero', 'config', game_selection['game'] + '.yaml')
 if not os.path.exists(config_path):
     raise NotImplementedError("{} game config file does not exist.".format(game_selection['game']))
 with open(config_path) as f:
-    game_config = yaml.load(f)
+    game_config = yaml.safe_load(f)
 
 board_display = {1: 'X', -1: 'O', 0: ' '}
 player_type = {1: 'Human Player', 2: 'Raw NN Player', 3: 'Raw MCTS Player', 4: 'MCTS-NN Player'}

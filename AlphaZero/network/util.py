@@ -1,4 +1,6 @@
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
+import tf_keras as keras
 
 
 def batch_split(num, *args):
@@ -15,10 +17,16 @@ def batch_split(num, *args):
     return zip(*ress)
 
 
+_bn_layers = {}
+
 def batch_norm(x, config, is_train=True, scope="bn", data_format="NHWC"):
-    with tf.variable_scope(scope):
-        return tf.contrib.layers.batch_norm(
-            x, decay=config["batch_decay"], center=True, scale=False, is_training=is_train, fused=True, data_format=data_format)
+    axis = -1 if data_format == "NHWC" else 1
+    # Get full scope path for unique cache key
+    full_scope = tf.get_variable_scope().name + "/" + scope if tf.get_variable_scope().name else scope
+    if full_scope not in _bn_layers:
+        _bn_layers[full_scope] = keras.layers.BatchNormalization(
+            axis=axis, momentum=config["batch_decay"], center=True, scale=False, fused=True, name=full_scope.replace("/", "_"))
+    return _bn_layers[full_scope](x, training=is_train)
 
 
 def linear(x, dim, bias, bias_start=0., scope="linear"):

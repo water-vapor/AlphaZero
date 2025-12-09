@@ -9,9 +9,9 @@ import yaml
 from AlphaZero.train.parallel.util import *
 
 with open(os.path.join(os.path.dirname(__file__), '..', '..', 'config', 'game.yaml')) as f:
-    game_selection = yaml.load(f)['game']
+    game_selection = yaml.safe_load(f)['game']
 with open(os.path.join(os.path.dirname(__file__), '..', '..', 'config', game_selection + '.yaml')) as c:
-    game_config = yaml.load(c)
+    game_config = yaml.safe_load(c)
 _game_env = importlib.import_module(game_config['env_path'])
 _gameplay = importlib.import_module(game_config['gameplay_path'])
 

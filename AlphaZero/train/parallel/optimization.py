@@ -3,7 +3,8 @@ import traceback as tb
 
 import h5py as h5
 import numpy as np
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 
 import AlphaZero.network.main as network
 from AlphaZero.network.supervised import shuffled_hdf5_batch_generator, evaluate

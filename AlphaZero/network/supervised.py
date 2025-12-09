@@ -3,7 +3,8 @@ import os
 import random
 import h5py as h5
 import numpy as np
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 import yaml
 from itertools import chain
 from tqdm import tqdm
@@ -13,11 +14,11 @@ from AlphaZero.network.main import Network
 go_config_path = os.path.join(os.path.dirname(
     __file__), '..', 'config', 'go.yaml')
 with open(go_config_path) as c:
-    game_config = yaml.load(c)
+    game_config = yaml.safe_load(c)
 
 supervised_config_path = os.path.join(os.path.dirname(
     __file__), '..', "config", "supervised.yaml")
-np.set_printoptions(threshold=np.nan)
+np.set_printoptions(threshold=np.inf)
 
 
 def shuffled_hdf5_batch_generator(state_dataset, action_dataset, result_dataset, start_idx, end_idx, batch_size, flip=False):

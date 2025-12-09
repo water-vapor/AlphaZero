@@ -61,7 +61,7 @@ class GameState(object):
         self.__legal_move_cache = None
         self.__legal_eyes_cache = None
         # on-the-fly record of 'age' of each stone
-        self.stone_ages = np.zeros((size, size), dtype=np.int) - 1
+        self.stone_ages = np.zeros((size, size), dtype=int) - 1
 
         # setup Zobrist hash to keep track of board state
         self.enforce_superko = enforce_superko
